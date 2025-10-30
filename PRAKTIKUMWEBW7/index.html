@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Daft Punk — Mini Profile</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div><image src="pngegg.png" class="gambar-kecil"></image></div>
+        <h1>Daft Punk Unofficial Website</h1>
+      </div>
+
+      <nav aria-label="Navigasi utama">
+        <ul class="nav-list">
+          <li><a href="#about">About</a></li>
+          <li><a href="#music">Discography</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    
+<section id="about" class="hero">
+  
+  <div class="hero-image" aria-hidden="true">
+    <img src="defpenk.jpg" class="gambar-besar" />
+  </div>
+
+  <div class="container hero-inner">
+    <h2>Legendary French Electronic Duo</h2>
+    <p class="lead">Daft Punk were a French electronic music duo (Thomas Bangalter and Guy-Manuel de Homem-Christo) formed in Paris in 1993, known for combining house, disco and synth music with a distinctive robot persona and influential albums and live shows</p>
+
+    <div class="hero-actions">
+      <button id="btn-light" class="btn primary">Toggle Neon</button>
+      <button id="btn-alert" class="btn">Info Singkat</button>
+    </div>
+  </div>
+</section>
+    
+    <section id="music" class="container section">
+      <h3>Discography</h3>
+      <div class="grid">
+        <article class="card">
+        <image src="Daftpunk-homework.jpg" class="gambar-kecil2"></image>
+          <h4>Homework (1997)</h4>
+          <p>Debut album that helped revive house music in the late 1990s, mixing raw club grooves with memorable singles and acclaimed music videos.
+Most-streamed song: <b>“Around the World.”</b></p>
+        </article>
+
+        <article class="card">
+        <image src="Discovery.png" class="gambar-kecil2"></image>
+          <h4>Discovery (2001)</h4>
+          <p>A shift toward melodic, disco-influenced production and pop hooks; contains several of Daft Punk’s best-known anthems and introduced their robot imagery.
+Most-streamed song: <b>“One More Time.”</b></p>
+        </article>
+
+        <article class="card">
+        <image src="Humanafterall.jpg" class="gambar-kecil2"></image>
+          <h4>Human After All (2005)</h4>
+          <p>A darker, more minimal album that emphasized repetition and raw riffs; divisive on release but influential in live arrangements.
+Most-streamed song: <b>“Technologic.”</b></p>
+        </article>
+
+        <article class="card">
+        <image src="tronnn.jpeg" class="gambar-kecil2"></image>
+          <h4>TRON: Legacy (2010)</h4>
+          <p>Film soundtrack Daft Punk composed for Disney’s Tron: Legacy; more cinematic and score-oriented than their pop records.
+Most-streamed song: <b>“Derezzed.”</b></p>
+        </article>
+
+        <article class="card">
+        <image src="alive2007.jpeg" class="gambar-kecil2"></image>
+          <h4>Alive (2007)</h4>
+          <p>Live album capturing the duos celebrated 2007 tour, where they reworked album material into continuous, high-energy mashups.
+Most-streamed song: <b>“Around the World / Harder, Better, Faster, Stronger (Alive)”</b> (live medley).</p>
+        </article>
+
+        <article class="card">
+        <image src="RAM.jpg" class="gambar-kecil2"></image>
+          <h4>Random Access Memories (2013)</h4>
+          <p>A high-production, collaborative album that celebrated live instrumentation, 1970s/’80s influences, and featured major guests; it won multiple Grammys and produced the worldwide hit single “Get Lucky.”
+Most-streamed song: <b>“Get Lucky”</b> (lead single / most notable hit from the album).</p>
+        </article>
+
+        <article class="card">
+        <image src="musique.png" class="gambar-kecil2"></image>
+          <h4>Honorable Mention — Musique (1996)</h4>
+          <p>An early Daft Punk track (originally released as the B-side to the Da Funk single) known for its repetitive vocal hook and driving, drum-forward house rhythm. a raw, freestyle-feeling club cut that many fans love for its energy and percussion.</p>
+        </article>
+      </div>
+    </section>
+
+    
+    <section id="contact" class="container section">
+      <h3>Comment Which one is your Favorite Album!</h3>
+      <form id="contact-form" novalidate>
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" placeholder="Enter your name here" required>
+
+        <label for="message">Comment</label>
+        <textarea id="message" name="message" rows="4" placeholder="My Favorite one is..." required></textarea>
+
+        <div class="form-actions">
+          <button type="submit" class="btn primary">Send</button>
+          <button type="button" id="btn-reset" class="btn">Reset</button>
+        </div>
+
+        <p id="form-feedback" class="feedback" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <small>© <span id="year"></span> Made by: Qays Gabriel Ommar Yuniargo</small>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

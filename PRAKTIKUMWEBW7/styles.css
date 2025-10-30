@@ -1,0 +1,190 @@
+/* styles.css — eksternal CSS (versi diperbaiki) */
+/* Variabel warna untuk nuansa Daft Punk (neon / gelap) */
+:root{
+  --bg:#07070a;
+  --panel:#0f1114;
+  --neon-a:#00f0ff;
+  --neon-b:#ff00d6;
+  --text:#eaeef6;
+  --muted:#9aa0b2;
+  --accent: linear-gradient(90deg,var(--neon-a),var(--neon-b));
+  --radius:12px;
+  --gap:1rem;
+  font-size:16px;
+}
+
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family: 'Montserrat', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  line-height:1.45;
+}
+
+/* Container center */
+.container{max-width:1000px;margin:0 auto;padding:1rem;}
+
+/* Header */
+.site-header{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border-bottom:1px solid rgba(255,255,255,0.03);}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:0.75rem 0;}
+.brand{display:flex;align-items:center;gap:0.75rem;}
+.logo{
+  width:48px;
+  height:48px;
+  border-radius:8px;
+  display:grid;
+  place-items:center;
+  font-weight:800;
+  background: var(--accent);
+  /* gradient text: required properties */
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  font-size:1.1rem;
+  box-shadow:0 6px 20px rgba(0,0,0,0.6);
+}
+.nav-list{list-style:none;margin:0;padding:0;display:flex;gap:0.6rem;}
+.nav-list a{color:var(--muted);text-decoration:none;padding:0.45rem 0.6rem;border-radius:8px;}
+.nav-list a:hover{color:var(--text);background:rgba(255,255,255,0.02);}
+
+/* Hero */
+.hero{padding:2.6rem 0;background:linear-gradient(135deg, rgba(0,240,255,0.06), rgba(255,0,214,0.03));border-bottom:1px solid rgba(255,255,255,0.02);}
+.hero-inner{display:flex;flex-direction:column;gap:1rem;}
+.lead{color:var(--muted);max-width:60ch;}
+
+/* Buttons (hover effect required) */
+.btn{
+  border:1px solid rgba(255,255,255,0.06);
+  background:transparent;
+  padding:0.6rem 0.9rem;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:600;
+  transition:transform .12s ease, box-shadow .12s ease, color .12s ease;
+}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(0,0,0,0.6);}
+.btn.primary{
+  background:var(--accent);
+  background-size:200% 200%;
+  color:#0b0a0c;
+  border:none;
+}
+.btn.primary:hover{filter:brightness(.95);}
+
+.gambar-besar {
+  width: 1920px;
+  height: auto;
+}
+
+
+.gambar-kecil {
+  width: 100px;
+  height: auto;
+}
+
+.gambar-kecil2 {
+  width: 200px;
+  height: auto;
+}
+
+/* Hero image full-width (full-bleed) */
+.hero {
+  position: relative;
+  padding: 0; /* kita atur spacing di dalam .hero-inner */
+  overflow: visible;
+}
+
+/* container gambar full-bleed */
+.hero-image {
+  width: 100vw;                 /* keluar dari container, memenuhi viewport lebar */
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;           /* center full-bleed */
+  margin-right: -50vw;
+  overflow: hidden;
+  position: relative;
+  z-index: 0;                   /* di belakang konten teks */
+  border-bottom: 1px solid rgba(255,255,255,0.02);
+}
+
+/* atur ukuran & efek gambar */
+.hero-image img {
+  display: block;
+  width: 100%;
+  height: clamp(280px, 40vh, 520px); /* responsif: minimum 280px, ideal 40vh, maksimum 520px */
+  object-fit: cover;                    /* crop baik */
+  transition: transform .45s cubic-bezier(.22,.9,.25,1); /* smooth zoom */
+  transform-origin: center center;
+  will-change: transform;
+  pointer-events: auto;
+}
+
+/* efek membesar saat kursor */
+.hero-image:hover img,
+.hero-image:focus-within img {
+  transform: scale(1.04); /* sedikit membesar */
+}
+
+/* supaya konten hero tetap terlihat di atas gambar */
+.hero .hero-inner {
+  position: relative;
+  z-index: 2; 
+  padding: 2.6rem 1rem; /* kembalikan jarak atas/bawah untuk teks */
+}
+
+
+
+
+/* Grid for cards (Flexbox or Grid used) */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:var(--gap);
+  margin-top:1rem;
+}
+.card{
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  padding:1rem;
+  border-radius:var(--radius);
+  border:1px solid rgba(255,255,255,0.03);
+  box-shadow:0 6px 20px rgba(0,0,0,0.6);
+}
+
+/* Form styles */
+form{display:flex;flex-direction:column;gap:0.6rem;max-width:600px;}
+label{font-size:0.9rem;color:var(--muted);}
+input,textarea{
+  padding:0.6rem;
+  border-radius:8px;
+  border:1px solid rgba(255,255,255,0.04);
+  background:transparent;
+  color:var(--text);
+  outline:none;
+}
+input:focus,textarea:focus{box-shadow:0 8px 30px rgba(0,0,0,0.6);border-color:rgba(255,255,255,0.06);}
+.form-actions{display:flex;gap:0.6rem;margin-top:0.4rem;}
+.feedback{color:var(--neon-a);margin-top:0.4rem;min-height:1.1rem;}
+
+/* Footer */
+.site-footer{padding:1rem 0;border-top:1px solid rgba(255,255,255,0.03);color:var(--muted);}
+
+/* Neon 'lit' theme toggled by JS */
+body.lit{
+  background: linear-gradient(180deg,#05050a 0%, #00121a 60%);
+}
+body.lit .logo{
+  filter:drop-shadow(0 6px 22px rgba(0,240,255,0.12));
+}
+body.lit .card{
+  border:1px solid rgba(0,240,255,0.06);
+  box-shadow: 0 10px 40px rgba(0,240,255,0.03);
+}
+
+/* small responsive tweaks */
+@media (max-width:600px){
+  .header-inner{flex-direction:column;gap:0.6rem;align-items:flex-start;}
+  .nav-list{flex-wrap:wrap;}
+}
